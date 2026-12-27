@@ -1,0 +1,25 @@
+services:
+  db:
+    image: gvenzl/oracle-free:slim-faststart
+    environment: {ORACLE_PASSWORD: "${DB_PASSWORD:?}", APP_USER: ticketiq, APP_USER_PASSWORD: "${DB_PASSWORD}"}
+    volumes: [ora:/opt/oracle/oradata]
+    healthcheck: {test: ["CMD", "healthcheck.sh"], interval: 10s, retries: 60}
+  api:
+    build: .
+    environment:
+      DATABASE_URL: oracle+oracledb://ticketiq:${DB_PASSWORD}@db:1521/?service_name=FREEPDB1
+      JWT_SECRET: ${JWT_SECRET:?}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {db: {condition: service_healthy}}
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+  https:
+    image: caddy:2
+    profiles: [prod]
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to web:80
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+volumes: {ora: {}, caddy: {}}

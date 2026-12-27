@@ -1,0 +1,277 @@
+{
+ "info": {
+  "name": "TicketIQ",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:8000"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "i",
+   "value": "1"
+  },
+  {
+   "key": "name",
+   "value": "Billing"
+  }
+ ],
+ "item": [
+  {
+   "name": "POST /register",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/register",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "noauth"
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"user@example.com\", \"password\": \"password123\"}"
+    }
+   }
+  },
+  {
+   "name": "POST /login",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "noauth"
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"admin@example.com\", \"password\": \"change_me_too\"}"
+    }
+   }
+  },
+  {
+   "name": "POST /predict",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/predict",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"texts\": [\"VPN keeps disconnecting\"]}"
+    }
+   }
+  },
+  {
+   "name": "POST /tickets",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/tickets",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\": \"VPN down\", \"description\": \"Office cannot connect to VPN\"}"
+    }
+   }
+  },
+  {
+   "name": "GET /tickets",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/tickets",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "GET /tickets/{i}",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/tickets/{{i}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "PATCH /tickets/{i}",
+   "request": {
+    "method": "PATCH",
+    "url": "{{base}}/tickets/{{i}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"status\": \"In Progress\"}"
+    }
+   }
+  },
+  {
+   "name": "GET /tickets/{i}/similar",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/tickets/{{i}}/similar",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "GET /stats",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/stats",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "GET /categories",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/categories",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "POST /categories",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/categories",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Billing\"}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /categories/{name}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base}}/categories/{{name}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "GET /agents",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/agents",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "GET /users",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/users",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "PATCH /users/{i}",
+   "request": {
+    "method": "PATCH",
+    "url": "{{base}}/users/{{i}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"role\": \"agent\"}"
+    }
+   }
+  },
+  {
+   "name": "POST /retrain",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/retrain",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  }
+ ]
+}

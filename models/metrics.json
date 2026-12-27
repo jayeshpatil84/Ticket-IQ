@@ -1,0 +1,7 @@
+{
+  "best": "tfidf_svm",
+  "cv_f1_macro": {
+    "tfidf_logreg": 0.384,
+    "tfidf_svm": 0.412
+  }
+}

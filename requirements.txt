@@ -1,0 +1,9 @@
+scikit-learn
+joblib
+fastapi
+uvicorn
+pydantic>=2
+sqlalchemy>=2.0.41
+oracledb
+pyjwt
+python-dotenv
